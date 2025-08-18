@@ -55,7 +55,6 @@ pub async fn connection_loop(mut rx: tokio::sync::mpsc::Receiver<SensorData>) {
 }
 
 async fn register_gateway(stream: &mut TcpStream) -> Result<()> {
-    // ... (代码和原来一样)
     let registration_message = format!("REGISTER:GATEWAY:{}", config::DEVICE_ID);
     println!("[网络任务] 发送注册信息: {}", registration_message);
     stream.write_all(registration_message.as_bytes()).await?;

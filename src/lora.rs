@@ -42,8 +42,6 @@ pub async fn read_from_lora(tx: tokio::sync::mpsc::Sender<SensorData>) -> Result
     }
 }
 
-// --- 以下为模块内部的私有辅助函数 ---
-
 /// 解析来自LoRa子节点的原始数据, e.g., "Node01,Temp:25.5,Humi:60.2"
 fn parse_lora_data(raw_data: &str) -> Option<SensorData> {
     // ... (代码和原来一样)

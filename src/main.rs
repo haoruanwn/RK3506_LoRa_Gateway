@@ -1,12 +1,11 @@
 use anyhow::Result;
 
-// 1. 声明项目包含的模块
-// 这会告诉编译器去寻找同名的.rs文件。
 mod alerts;
 mod config;
 mod lora;
 mod models;
 mod network;
+mod lora_mock;
 
 #[tokio::main]
 async fn main() -> Result<()> {
@@ -17,9 +16,17 @@ async fn main() -> Result<()> {
     // 3. 启动 LoRa 任务 (生产者)
     // tokio::spawn 类似于 C++ 的 std::thread::detach() 或 std::async
     // 它会创建一个在后台运行的任务
+    #[cfg(not(feature = "mock"))]
     tokio::spawn(async move {
         if let Err(e) = lora::read_from_lora(tx).await {
             eprintln!("[LoRa任务] 发生严重错误，任务退出: {}", e);
+        }
+    });
+
+    #[cfg(feature = "mock")]
+    tokio::spawn(async move {
+        if let Err(e) = lora_mock::simulate_lora_data(tx).await {
+            eprintln!("[Mock任务] 发生严重错误，任务退出: {}", e);
         }
     });
 

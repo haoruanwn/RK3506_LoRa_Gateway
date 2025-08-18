@@ -1,5 +1,5 @@
 [package]
-name = "hello_world"
+name = "RK3506_LoRa_Gateway"
 version = "0.1.0"
 edition = "2024"
 
@@ -9,3 +9,7 @@ anyhow = "1.0"
 chrono = "0.4"
 tokio-serial = "5.4"
 dirs = "6.0.0"
+
+[features]
+default = []
+mock = []
