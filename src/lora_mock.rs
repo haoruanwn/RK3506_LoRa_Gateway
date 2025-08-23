@@ -27,9 +27,10 @@ pub async fn simulate_lora_data(tx: tokio::sync::mpsc::Sender<SensorData>) -> Re
             node_id: "Node_Mock_01".to_string(),
             temperature: Some(temp),
             humidity: Some(humi),
+            wetness: Some(40.0 + (counter * 2.0).sin() * 20.0), // 模拟土壤湿润度在20-60%之间波动
         };
 
-        println!("[Mock任务] 生成模拟数据: Temp={:.1}C, Humi={:.1}%", temp, humi);
+        println!("[Mock任务] 生成模拟数据: Temp={:.1}C, Humi={:.1}%, Wetness={:.1}%", temp, humi, data.wetness.unwrap_or(0.0));
 
         // 2. 将模拟数据发送到通道
         if tx.send(data).await.is_err() {

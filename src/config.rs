@@ -5,7 +5,7 @@
 //! 存放所有静态配置项
 pub const SERVER_ADDR: &str = "116.62.171.150:8080"; // 云服务器地址
 pub const DEVICE_ID: &str = "DEVICE_001";            // 网关设备ID
-pub const LORA_SERIAL_PORT: &str = "/dev/ttyS0";     // LoRa模块连接的串口
+pub const LORA_SERIAL_PORT: &str = "/dev/ttyS4";     // LoRa模块连接的串口
 pub const BAUD_RATE: u32 = 115200;                     // 串口波特率
 pub const LOG_DIR: &str = "/sdcard/lora_logs";       // SD卡日志存储目录
 

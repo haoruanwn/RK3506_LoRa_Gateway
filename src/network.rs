@@ -23,10 +23,11 @@ pub async fn connection_loop(mut rx: tokio::sync::mpsc::Receiver<SensorData>) {
                 // 进入数据发送循环
                 while let Some(sensor_data) = rx.recv().await {
                     let message_to_send = format!(
-                        "Node:{}, Temp:{:.1}, Humi:{:.1}",
+                        "Node:{}, AirTemp:{:.1}, AirHumi:{:.1}, SoilWet:{:.1}",
                         sensor_data.node_id,
                         sensor_data.temperature.unwrap_or(0.0),
-                        sensor_data.humidity.unwrap_or(0.0)
+                        sensor_data.humidity.unwrap_or(0.0),
+                        sensor_data.wetness.unwrap_or(0.0)
                     );
 
                     println!("[网络任务] >> 准备上传: {}", message_to_send);
